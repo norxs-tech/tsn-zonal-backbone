@@ -16,7 +16,10 @@
 #define NORXS_TSN_TEST_SUPPORT_HPP
 
 #include <array>
+#include <cstdio>
+#include <cstdlib>
 #include <map>
+#include <string>
 #include <vector>
 
 #include <gtest/gtest.h>
@@ -33,6 +36,49 @@ constexpr u64 kUs = 1000ULL;
 #define EXPECT_OK(expr) EXPECT_EQ((expr).Error(), ErrorCode::kOk)
 #define ASSERT_OK(expr) ASSERT_EQ((expr).Error(), ErrorCode::kOk)
 #define EXPECT_ERR(expr, code) EXPECT_EQ((expr).Error(), ErrorCode::code)
+
+/// A CSV file with the values of a figure in docs/img, see tools/plot_results.py. The tests
+/// write it only if the variable NORXS_RESULTS_DIR names a directory.
+class ResultFile
+{
+public:
+    ResultFile(const char* name, const char* header)
+    {
+        const char* const directory = std::getenv("NORXS_RESULTS_DIR");
+        if (directory != nullptr)
+        {
+            file_ = std::fopen((std::string(directory) + "/" + name).c_str(), "w");
+            EXPECT_NE(file_, nullptr) << name;
+        }
+        if (file_ != nullptr)
+        {
+            std::fprintf(file_, "%s\n", header);
+        }
+    }
+    ~ResultFile()
+    {
+        if (file_ != nullptr)
+        {
+            std::fclose(file_);
+        }
+    }
+    ResultFile(const ResultFile&)            = delete;
+    ResultFile& operator=(const ResultFile&) = delete;
+    ResultFile(ResultFile&&)                 = delete;
+    ResultFile& operator=(ResultFile&&)      = delete;
+
+    void Add(u64 a, u64 b, u64 c)
+    {
+        if (file_ != nullptr)
+        {
+            std::fprintf(file_, "%llu,%llu,%llu\n", static_cast<unsigned long long>(a),
+                         static_cast<unsigned long long>(b), static_cast<unsigned long long>(c));
+        }
+    }
+
+private:
+    std::FILE* file_ { nullptr };
+};
 
 /// The time of the tests: nanoseconds since the start, in a type that is easy to add up.
 inline PtpTimestamp ToTimestamp(u64 ns)

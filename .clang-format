@@ -1,4 +1,4 @@
-# norxs Deterministic TSN Zonal Backbone — canonical formatting
+# norxs Deterministic TSN Zonal Backbone: canonical formatting
 # Matches the existing codebase style (Allman braces, 4-space indent,
 # aligned trailing comments, 100-column limit).
 Language: Cpp

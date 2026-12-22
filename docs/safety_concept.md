@@ -1,10 +1,8 @@
-# Safety Concept — norxs tsn-zonal-backbone
+# Safety Concept: norxs tsn-zonal-backbone
 
-**Revision:** 2.0.0
+**Revision:** 2.1.0
 **Date:** 2026-12-22
 **(c) 2026 norxs Technology LLC. All rights reserved.**
-
----
 
 ## 1. Scope
 
@@ -16,8 +14,6 @@ It assigns no ASIL. The integrity level follows from the hazards of the vehicle 
 the evidence for it is the work of the project. No safety case and no assessment exist for this
 repository.
 
----
-
 ## 2. Assumptions
 
 | ID | Assumption |
@@ -28,8 +24,6 @@ repository.
 | **A-4** | The declared traffic is the real one, or stream filters enforce it |
 | **A-5** | A watchdog supervises the task that calls `Tick()` |
 | **A-6** | The monotonic clock of the processor is independent of the clock of the switch |
-
----
 
 ## 3. Faults, Detection, Reaction
 
@@ -54,8 +48,6 @@ Every row has at least one test in `tests/`. A test with 3,000 operations inject
 of the switch and checks that a wrong schedule never stays longer than the time in section 7 of
 the architecture, and that the safe state passes only the class 7.
 
----
-
 ## 4. Faults That Are Not Detected Here
 
 | Fault | Where it has to be covered |
@@ -66,8 +58,6 @@ the architecture, and that the safe state passes only the class 7.
 | Common cause of both redundant paths, for example one power supply | Layout of the network, dependent failure analysis |
 | Errors in the memory or processor that runs the library | Safety mechanisms of the processor, memory protection, watchdog |
 
----
-
 ## 5. Freedom from Interference
 
 The library has no global variable. All data belongs to the objects that the integrator places
@@ -75,6 +65,4 @@ in the memory of a partition. The functions have no unbounded loop: the number o
 limited by the sizes of the tables in `TsnTypes.hpp`. The most expensive function is the delay
 analysis in `Init()` and `UpdateSchedule()`; the periodic functions do not contain it.
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

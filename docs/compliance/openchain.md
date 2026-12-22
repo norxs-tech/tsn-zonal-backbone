@@ -1,11 +1,9 @@
-# OpenChain — ISO/IEC 5230 and ISO/IEC 18974
+# OpenChain: ISO/IEC 5230 and ISO/IEC 18974
 
 **Project:** norxs tsn-zonal-backbone
-**Revision:** 2.0.0
+**Revision:** 2.1.0
 **Date:** 2026-12-22
 **(c) 2026 norxs Technology LLC. All rights reserved.**
-
----
 
 ## 1. Purpose
 
@@ -14,9 +12,7 @@ norxs Technology LLC operates an open source program according to **ISO/IEC 5230
 describe a program of the organisation. This document shows how this repository implements
 it.
 
----
-
-## 2. ISO/IEC 5230 — License Compliance
+## 2. ISO/IEC 5230: License Compliance
 
 | Clause | Subject | In this repository |
 |--------|---------|--------------------|
@@ -30,9 +26,7 @@ it.
 | 3.4.1 | Compliance artifacts | [`LICENSE`](../../LICENSE), [`NOTICE`](../../NOTICE), bill of materials, SPDX identifier in every source file |
 | 3.5.1 | Contributions | [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section "License Agreement" |
 
----
-
-## 3. ISO/IEC 18974 — Security Assurance
+## 3. ISO/IEC 18974: Security Assurance
 
 | Clause | Subject | In this repository |
 |--------|---------|--------------------|
@@ -42,8 +36,6 @@ it.
 | 4.2.1 | Access | security@norxs.com, times for the answer in [`SECURITY.md`](../../SECURITY.md) |
 | 4.3.1 | Software bill of materials | As in section 2 |
 | 4.3.2 | Security assurance | Dependency review for pull requests, updates of the workflow actions by Dependabot. The library itself has no component that would have to be monitored besides the C++ standard library |
-
----
 
 ## 4. Rules
 
@@ -55,6 +47,4 @@ it.
 
 Questions: contact@norxs.com
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

@@ -8,8 +8,6 @@ This policy covers the tsn-zonal-backbone reference implementation. It follows t
 [`docs/compliance/openchain.md`](docs/compliance/openchain.md) and
 [`docs/compliance/nist-csf-mapping.md`](docs/compliance/nist-csf-mapping.md).
 
----
-
 ## Supported Versions
 
 | Version | Supported |
@@ -17,15 +15,13 @@ This policy covers the tsn-zonal-backbone reference implementation. It follows t
 | 2.0.x   | Yes |
 | 1.x     | No. Please update: these versions lose redundant streams and can write outside their tables, see [CHANGELOG.md](CHANGELOG.md) |
 
----
-
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in this repository, please report it
-**privately** — do not open a public GitHub issue.
+**privately**. Please do not open a public issue.
 
 - **Email:** security@norxs.com (subject line: `[SECURITY] tsn-zonal-backbone`)
-- **Web:** https://www.norxs.com/ — contact form (select security topic)
+- **Web:** https://www.norxs.com/, contact form (select security topic)
 
 Please include:
 
@@ -44,8 +40,6 @@ Please include:
 | Fix for medium and low severity | within 90 days |
 | Coordinated disclosure | after fix is released, credit given unless anonymity requested |
 
----
-
 ## Scope Notes for This Reference Implementation
 
 The following properties are known and documented in the README under "Status and
@@ -62,8 +56,6 @@ A way to write outside a table, to move the clock beyond its stated uncertainty,
 redundant stream for good with a few frames, to lead the backbone into the safe state with
 forged frames alone, or to keep it from the safe state is in scope and very welcome.
 
----
-
 ## Security Verification Applied to This Repository
 
 - AddressSanitizer and UndefinedBehaviorSanitizer on all tests, with GCC and Clang
@@ -73,6 +65,4 @@ forged frames alone, or to keep it from the safe state is in scope and very welc
 - Scan for heap allocation, exceptions and dynamic containers
 - Actions of the workflows pinned to a commit
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

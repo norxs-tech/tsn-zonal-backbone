@@ -1,6 +1,6 @@
-# NIST Cybersecurity Framework 2.0 — norxs tsn-zonal-backbone
+# NIST Cybersecurity Framework 2.0: norxs tsn-zonal-backbone
 
-**Revision:** 2.0.0
+**Revision:** 2.1.0
 **Date:** 2026-12-22
 **(c) 2026 norxs Technology LLC. All rights reserved.**
 
@@ -29,6 +29,4 @@ Cybersecurity Framework 2.0. It is a self-assessment, not a certification.
 Monitoring of a vehicle fleet, evaluation of incidents and communication with authorities
 belong to the cybersecurity management system of the manufacturer.
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

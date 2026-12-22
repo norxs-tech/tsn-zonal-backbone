@@ -4,16 +4,12 @@ norxs Technology LLC
 
 Thank you for your interest in contributing. The rules below apply to every change.
 
----
-
 ## License Agreement
 
 By submitting a pull request, you agree that your contribution is made under the
 **norxs Reference Implementation License v1.0** (see `LICENSE`) and that you grant
 norxs Technology LLC a perpetual, irrevocable, royalty-free license to use, modify,
 and redistribute your contribution as part of this project.
-
----
 
 ## Coding Standard
 
@@ -50,8 +46,6 @@ library stays free of register addresses.
  */
 ```
 
----
-
 ## Tests
 
 - Every change of the behaviour comes with a test that fails without the change.
@@ -66,8 +60,6 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
----
-
 ## Pull Request Process
 
 1. Fork the repository and create a branch from `main`.
@@ -75,19 +67,13 @@ ctest --test-dir build --output-on-failure
 3. Run `python3 tools/generate_sbom.py` when files have been added, removed or changed.
 4. Open a pull request against `main`. All CI jobs have to pass.
 
----
-
 ## Security Vulnerabilities
 
 Please do not open a public issue or pull request. [`SECURITY.md`](SECURITY.md) describes
 the private way.
 
----
-
 ## Contact
 
 https://norxs.com · contact@norxs.com
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

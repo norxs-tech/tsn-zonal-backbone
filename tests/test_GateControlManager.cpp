@@ -499,6 +499,7 @@ TEST(DelayBoundsProperty, NoSimulatedFrameIsLaterThanItsBound)
     u32                compared   = 0U;
     double             closest    = 0.0;
     double             sumOfRatio = 0.0;
+    ResultFile         results("delay_bounds.csv", "class,simulated_ns,bound_ns");
     for (u32 round = 0U; round < 3000U; ++round)
     {
         const PortConfig config = RandomPort(random);
@@ -528,6 +529,7 @@ TEST(DelayBoundsProperty, NoSimulatedFrameIsLaterThanItsBound)
                     static_cast<double>(worst[i]) / static_cast<double>(bounds[i]);
                 closest = std::max(closest, ratio);
                 sumOfRatio += ratio;
+                results.Add(i, worst[i], bounds[i]);
                 ++compared;
             }
         }

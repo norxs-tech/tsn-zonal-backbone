@@ -1,10 +1,8 @@
-# Architecture — norxs tsn-zonal-backbone
+# Architecture: norxs tsn-zonal-backbone
 
-**Revision:** 2.0.0
+**Revision:** 2.1.0
 **Date:** 2026-12-22
 **(c) 2026 norxs Technology LLC. All rights reserved.**
-
----
 
 ## 1. Principles
 
@@ -20,8 +18,6 @@
 - **Errors do not get lost.** Every function that can fail returns a `Status`, and the
   compiler reports a caller that ignores it.
 
----
-
 ## 2. Dependencies
 
 ```
@@ -35,8 +31,6 @@ TsnOrchestrator
 
 `GateControlManager`, `PtpClockManager`, `FrerManager` and `SequenceRecovery` can be used on
 their own.
-
----
 
 ## 3. Schedules
 
@@ -57,8 +51,6 @@ the past. All switches with the same base time run in phase.
 
 After the change, and then periodically, `Verify()` reads the list from the switch. Gate
 masks, durations, cycle and phase have to match.
-
----
 
 ## 4. Delay Bounds
 
@@ -129,8 +121,6 @@ port (`DelayBoundsProperty` in `tests/test_GateControlManager.cpp`): random gate
 and envelopes; each sender uses its envelope fully; classes without an envelope always have a
 frame of the longest size waiting.
 
----
-
 ## 5. Clock
 
 ### Measurements
@@ -189,8 +179,6 @@ A measurement outside `U` cannot be right as long as the source is right. It is 
 does not move the clock. If such values continue, `U` reaches `holdoverBudgetNs`, and the time
 is not usable any more. The library does not decide who is wrong.
 
----
-
 ## 6. Redundant Streams
 
 `SequenceRecovery` implements the vector recovery algorithm of IEEE 802.1CB. It remembers the
@@ -218,8 +206,6 @@ Three checks supervise the redundancy:
 
 The switch can remove the copies itself (`recoveryInSwitch`). The first and the third check
 then use its counters.
-
----
 
 ## 7. Orchestrator
 
@@ -263,8 +249,6 @@ again.
 `kDegraded` lasts at least `recoveryTimeNs`, a continuing attack does not displace older
 entries.
 
----
-
 ## 8. Memory
 
 | Item | Size |
@@ -273,8 +257,6 @@ entries.
 | `OrchestratorConfig`, needed during `Init()` only | 42,488 bytes |
 | Code of the library, AArch64, GCC 12.2, `-O3` | 27,148 bytes |
 | Largest stack frame | 176 bytes |
-
----
 
 ## 9. Integration
 
@@ -293,6 +275,4 @@ entries.
 6. Call `Tick()` at least once per `maxTickGapNs`, from a task that a watchdog supervises.
 7. React to `kFault`, and decide which functions of the vehicle need a warning in `kDegraded`.
 
----
-
-*(c) 2026 norxs Technology LLC. All rights reserved.*
+(c) 2026 norxs Technology LLC

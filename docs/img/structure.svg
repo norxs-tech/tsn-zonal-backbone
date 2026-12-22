@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="462" viewBox="0 0 976 462" role="img" aria-labelledby="t d">
+<title id="t">Structure of the TSN backbone library</title>
+<desc id="d">The orchestrator coordinates clock, gate schedules and redundant streams. All of them reach the switch through one interface, which the integrator implements.</desc>
+<style>
+.bg{fill:#fff;stroke:#dde2e9}
+.m-t{font:500 14.5px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.m-s{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.02em;fill:#4a5568}
+.m-l{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.04em;fill:#4a5568}.m-l--signal,.m-l--dash{fill:#0869c9}.m-l--safe{fill:#c8261c}
+.m-c{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.06em;fill:#4a5568}
+.m-b{fill:#fff;stroke:#c3cbd6;stroke-width:1.3}.m-ours{stroke:#0869c9;stroke-width:1.6}.m-ink{stroke:#10151f}.m-soft{fill:#f6f7f9}.m-red{stroke:#c8261c}
+.m-frame{fill:#f6f7f9;stroke:#c3cbd6;stroke-width:1.2;stroke-dasharray:6 5}.m-bus{fill:#10151f}.m-rule{fill:none;stroke:#dde2e9}
+.m-k{fill:none;stroke:#4a5568;stroke-width:1.5}.m-k--signal{stroke:#0869c9}.m-k--net{stroke:#8f9aab}
+.m-k--dash{stroke:#0869c9;stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}.m-k--safe{stroke:#c8261c}
+.m-mq{fill:#0869c9}.m-mn{fill:#8f9aab}.m-mr{fill:#c8261c}.m-mp{fill:#10151f}
+.h{font:600 15px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.p{font:400 13px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#4a5568}.v{font:500 12px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}
+</style>
+<rect class="bg" x=".5" y=".5" width="975" height="461" rx="6"/>
+<g transform="translate(28 28)">
+<defs>
+<marker id="f-power" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mp" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-signal" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mq" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-net" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mn" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-dash" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mq" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="f-safe" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+<path class="m-mr" d="M0 0.4 L8 4 L0 7.6 Z"/></marker></defs>
+<path class="m-k m-k--signal" d="M159.988 52 V92" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M460 52 V92" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M760.012 52 V92" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M144.992 152 V186" marker-end="url(#f-signal)" marker-start="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M460 152 V186" marker-end="url(#f-signal)" marker-start="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M775.008 152 V186" marker-end="url(#f-signal)" marker-start="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M145.002 250 V284" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M460.02 250 V284" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--signal" d="M641.6 250 V284" marker-end="url(#f-signal)"/>
+<path class="m-k m-k--net" d="M660 312 H740" marker-end="url(#f-net)" marker-start="url(#f-net)"/>
+<rect class="m-b" x="60" y="0" width="200" height="52"/>
+<text class="m-t" x="160" y="22.5" text-anchor="middle">gPTP stack</text>
+<text class="m-s" x="160" y="39.5" text-anchor="middle">Sync, Pdelay</text>
+<rect class="m-b" x="360" y="0" width="200" height="52"/>
+<text class="m-t" x="460" y="22.5" text-anchor="middle">Network driver</text>
+<text class="m-s" x="460" y="39.5" text-anchor="middle">received copies</text>
+<rect class="m-b" x="660" y="0" width="200" height="52"/>
+<text class="m-t" x="760" y="31" text-anchor="middle">Vehicle configuration</text>
+<rect class="m-b m-ours" x="0" y="92" width="920" height="60"/>
+<text class="m-t" x="460" y="118.5" text-anchor="middle">TsnOrchestrator</text>
+<text class="m-s" x="460" y="135.5" text-anchor="middle">start-up, supervision, recovery, safe state, log</text>
+<rect class="m-b m-ours" x="0" y="186" width="290" height="64"/>
+<text class="m-t" x="145" y="214.5" text-anchor="middle">PtpClockManager</text>
+<text class="m-s" x="145" y="231.5" text-anchor="middle">servo, holdover, uncertainty</text>
+<rect class="m-b m-ours" x="315" y="186" width="290" height="64"/>
+<text class="m-t" x="460" y="214.5" text-anchor="middle">GateControlManager</text>
+<text class="m-s" x="460" y="231.5" text-anchor="middle">delay bounds, read-back</text>
+<rect class="m-b m-ours" x="630" y="186" width="290" height="64"/>
+<text class="m-t" x="775" y="214.5" text-anchor="middle">FrerManager</text>
+<text class="m-s" x="775" y="231.5" text-anchor="middle">sequence recovery, paths</text>
+<rect class="m-b m-soft" x="0" y="284" width="660" height="56"/>
+<text class="m-t" x="330" y="308.5" text-anchor="middle">SwitchHal</text>
+<text class="m-s" x="330" y="325.5" text-anchor="middle">clock, schedules, filters, MACsec, counters</text>
+<rect class="m-b" x="740" y="284" width="180" height="56"/>
+<text class="m-t" x="830" y="317" text-anchor="middle">TSN switch</text>
+<path class="m-rule" d="M0 380 H920"/>
+<rect class="m-b m-ours" x="1" y="391" width="22" height="13"/>
+<text class="m-c" x="32" y="402">Implemented here</text>
+<path class="m-k m-k--signal" d="M194.128 398 H220.128"/>
+<text class="m-c" x="229.128" y="402">Data and calls</text>
+<path class="m-k m-k--net" d="M375.24 398 H401.24"/>
+<text class="m-c" x="410.24" y="402">Network</text>
+</g>
+</svg>

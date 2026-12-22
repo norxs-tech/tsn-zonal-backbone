@@ -2,7 +2,7 @@
 # (c) 2026 norxs Technology LLC. All rights reserved.
 cmake_minimum_required(VERSION 3.20)
 project(norxs-tsn-zonal-backbone
-        VERSION 2.0.0
+        VERSION 2.1.0
         DESCRIPTION "Configuration and supervision of a TSN switch in a zonal vehicle network"
         LANGUAGES CXX)
 
@@ -53,6 +53,14 @@ if(NORXS_BUILD_TESTS)
     target_compile_options(norxs-tsn-tests PRIVATE -Wall -Wextra)
     set_target_properties(norxs-tsn-tests PROPERTIES CXX_STANDARD 17) # For recent versions of GoogleTest
     gtest_discover_tests(norxs-tsn-tests)
+
+    # The figures of the README have to agree with the results of the tests.
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME readme_figures
+            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/plot_results.py
+                    --run $<TARGET_FILE:norxs-tsn-tests>)
+    endif()
 endif()
 
 if(NORXS_BUILD_EXAMPLES)

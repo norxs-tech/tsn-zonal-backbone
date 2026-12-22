@@ -12,6 +12,7 @@
  * =====================================================================================
  */
 
+#include <algorithm>
 #include <random>
 
 #include "test_support.hpp"
@@ -488,7 +489,9 @@ TEST_F(Ptp, TheUncertaintyCoversTheWorstLearntRate)
 {
     // 2,750 ppb for the learnt rate and 1,600 ppb for the change of the oscillator.
     config.holdoverDriftPpb = 4350U;
-    std::mt19937 random(8021U);
+    std::mt19937     random(8021U);
+    std::vector<u64> largest;
+    std::vector<u64> stated;
     for (u32 round = 0U; round < 200U; ++round)
     {
         hal.RestartClock();
@@ -505,10 +508,22 @@ TEST_F(Ptp, TheUncertaintyCoversTheWorstLearntRate)
         {
             continue;
         }
-        while (Interval(false) == ErrorCode::kOk)
+        for (std::size_t step = 0U; Interval(false) == ErrorCode::kOk; ++step)
         {
-            ASSERT_LE(static_cast<u64>(std::llabs(Deviation())), clock.UncertaintyNs(now)) << round;
+            const u64 deviation = static_cast<u64>(std::llabs(Deviation()));
+            ASSERT_LE(deviation, clock.UncertaintyNs(now)) << round;
+            if (step == largest.size())
+            {
+                largest.push_back(0U);
+                stated.push_back(clock.UncertaintyNs(now));
+            }
+            largest[step] = std::max(largest[step], deviation);
         }
+    }
+    ResultFile results("holdover.csv", "time_ns,largest_deviation_ns,uncertainty_ns");
+    for (std::size_t step = 0U; step < largest.size(); ++step)
+    {
+        results.Add((step + 1U) * kSyncNs, largest[step], stated[step]);
     }
 }
 

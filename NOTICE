@@ -11,7 +11,7 @@ THIRD-PARTY COMPONENTS
 The library (norxs-tsn-backbone) contains NO third-party source code. It depends
 only on:
 
-  - The C++14 standard library — provided by the platform toolchain (GNU
+  - The C++14 standard library: provided by the platform toolchain (GNU
     libstdc++, GPL-3.0-with-GCC-exception, or LLVM libc++, Apache-2.0 WITH
     LLVM-exception). Only headers without dynamic memory are used.
 
