@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: LicenseRef-norxs-RI-1.0
+# (c) 2026 norxs Technology LLC. All rights reserved.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+
+jobs:
+  build-and-test:
+    name: Build and Test (${{ matrix.compiler }}, ASan + UBSan)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: gcc
+            cxx: g++-13
+          - compiler: clang
+            cxx: clang++-18
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-13 clang-18 libgtest-dev
+
+      - name: Build
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DNORXS_BUILD_TESTS=ON \
+            -DNORXS_ENABLE_SANITIZERS=ON
+          cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --timeout 120
+
+  coverage:
+    name: Coverage (lines 95 %, branches 90 %)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-13 gcovr libgtest-dev
+
+      - name: Build and test with coverage
+        env:
+          CXX: g++-13
+        run: |
+          cmake -B build-cov -G Ninja -DCMAKE_BUILD_TYPE=Debug -DNORXS_BUILD_TESTS=ON \
+            -DNORXS_ENABLE_COVERAGE=ON
+          cmake --build build-cov
+          ctest --test-dir build-cov --output-on-failure --timeout 120
+
+      - name: Report and limits
+        run: |
+          gcovr --root . \
+            --filter 'src/' --filter 'include/' \
+            --gcov-executable gcov-13 \
+            --exclude-unreachable-branches --exclude-throw-branches \
+            --print-summary \
+            --html-details build-cov/coverage.html \
+            --fail-under-line 95 \
+            --fail-under-branch 90 \
+            build-cov
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-report
+          path: build-cov/coverage*
+          retention-days: 30
+
+  example:
+    name: Example
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-13
+
+      - name: Build and run
+        env:
+          CXX: g++-13
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNORXS_BUILD_EXAMPLES=ON
+          cmake --build build
+          ./build/zonal-gateway-demo
+
+      - name: Use of the installed package
+        env:
+          CXX: g++-13
+        run: |
+          cmake --install build --prefix "$PWD/prefix"
+          printf '#include <norxs/tsn/TsnOrchestrator.hpp>\nint main() { return norxs::tsn::Status::Ok().IsOk() ? 0 : 1; }\n' > use.cpp
+          g++-13 -std=c++14 -Iprefix/include use.cpp $(find prefix -name 'libnorxs-tsn-backbone.a') -o use
+          ./use
+
+  target-build:
+    name: Target Build (Cortex-A35)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-aarch64-linux-gnu
+
+      - name: Build
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=cmake/Toolchain-aarch64-imx8x.cmake \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS=-fstack-usage
+          cmake --build build
+          aarch64-linux-gnu-objdump -f build/libnorxs-tsn-backbone.a | grep aarch64
+          aarch64-linux-gnu-size build/libnorxs-tsn-backbone.a
+
+      - name: No reference to the heap
+        run: |
+          if aarch64-linux-gnu-nm -C --undefined-only build/libnorxs-tsn-backbone.a |
+               grep -E 'operator new|malloc|calloc|realloc'; then exit 1; fi
+
+      - name: Stack frames of at most 512 bytes
+        run: |
+          files=$(find build -name '*.su')
+          test -n "$files"
+          cat $files | sort -t "$(printf '\t')" -k2,2 -rn | head -10
+          cat $files | awk -F'\t' '$2 > 512 { print; bad = 1 } END { exit bad }'
+
+  static-analysis:
+    name: Static Analysis (clang-tidy, cppcheck)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++ clang-tidy-18 cppcheck
+
+      - name: clang-tidy
+        run: |
+          cmake -B build -G Ninja -DBUILD_TESTING=OFF
+          for file in src/*.cpp; do
+            clang-tidy-18 --quiet -p build "$file"
+          done
+
+      - name: cppcheck
+        run: |
+          cppcheck \
+            --enable=all \
+            --std=c++14 \
+            --language=c++ \
+            --suppress=missingIncludeSystem \
+            --suppress=unusedFunction \
+            --suppress=checkersReport \
+            --error-exitcode=1 \
+            --inline-suppr \
+            -I include \
+            src
+
+  supply-chain:
+    name: Pattern Scan and Supply Chain
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: No heap, exceptions or dynamic containers
+        run: |
+          bad=0
+          for f in src/*.cpp include/norxs/tsn/*.hpp; do
+            if gcc -fpreprocessed -dD -E -P -x c++ "$f" 2>/dev/null |
+                 grep -nE '\b(new|malloc|calloc|realloc|free|throw|try|catch)\b|std::(vector|string|map|list|function|unique_ptr|shared_ptr|mutex|thread)\b'; then
+              echo "forbidden construct: $f"; bad=1
+            fi
+          done
+          exit $bad
+
+      - name: File headers
+        run: |
+          bad=0
+          for f in $(git ls-files '*.cpp' '*.hpp'); do
+            for tag in 'SPDX-License-Identifier: LicenseRef-norxs-RI-1.0' '@file' '@brief' '@project' '@standards' 'norxs Technology LLC'; do
+              grep -q "$tag" "$f" || { echo "missing $tag: $f"; bad=1; }
+            done
+          done
+          exit $bad
+
+      - name: Bill of materials matches the source tree
+        run: python3 tools/generate_sbom.py --check
+
+      - name: Actions are pinned to a commit
+        run: |
+          if grep -rnE '^\s*(- )?uses:' .github/workflows | grep -vE '@[0-9a-f]{40}( |$)'; then exit 1; fi
+
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Dependency review
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: low

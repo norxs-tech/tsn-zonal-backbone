@@ -1,0 +1,38 @@
+norxs tsn-zonal-backbone
+Copyright (c) 2026 norxs Technology LLC. All rights reserved.
+
+This product is licensed under the norxs Reference Implementation License v1.0
+(SPDX: LicenseRef-norxs-RI-1.0). See the LICENSE file.
+
+================================================================================
+THIRD-PARTY COMPONENTS
+================================================================================
+
+The library (norxs-tsn-backbone) contains NO third-party source code. It depends
+only on:
+
+  - The C++14 standard library — provided by the platform toolchain (GNU
+    libstdc++, GPL-3.0-with-GCC-exception, or LLVM libc++, Apache-2.0 WITH
+    LLVM-exception). Only headers without dynamic memory are used.
+
+--------------------------------------------------------------------------------
+BUILD-TIME / TEST-ONLY DEPENDENCIES (not distributed with the runtime)
+--------------------------------------------------------------------------------
+
+  GoogleTest (googletest)
+    License : BSD-3-Clause
+    Use     : Unit test framework (tests/test_*.cpp). Linked into the test
+              executable only, not into the library.
+    Source  : https://github.com/google/googletest
+
+  CMake, Ninja, GCC / Clang, cppcheck, clang-tidy, gcovr
+    Use     : Build, static analysis, and coverage tooling. None of these tools
+              contribute code to the shipped artifacts.
+
+--------------------------------------------------------------------------------
+
+A machine-readable Software Bill of Materials (SBOM) in SPDX 2.3 format is
+maintained at: sbom/tsn-zonal-backbone.spdx.json
+
+For open source license inquiries (OpenChain ISO/IEC 5230):
+  contact@norxs.com · https://www.norxs.com
