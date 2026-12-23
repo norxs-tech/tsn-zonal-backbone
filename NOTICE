@@ -34,5 +34,18 @@ BUILD-TIME / TEST-ONLY DEPENDENCIES (not distributed with the runtime)
 A machine-readable Software Bill of Materials (SBOM) in SPDX 2.3 format is
 maintained at: sbom/tsn-zonal-backbone.spdx.json
 
+================================================================================
+TRADEMARKS AND RIGHTS OF OTHERS
+================================================================================
+
+AUTOSAR is a registered trademark of the AUTOSAR Development Partnership. Other names of
+companies and products belong to their owners. The names serve for identification and to
+describe interoperability; they do not imply endorsement or a partnership.
+
+The license of this repository covers the work of norxs Technology LLC. It gives no rights
+to the AUTOSAR specifications or to other property of third parties.
+
+--------------------------------------------------------------------------------
+
 For open source license inquiries (OpenChain ISO/IEC 5230):
   contact@norxs.com · https://www.norxs.com

@@ -2,10 +2,10 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "tsn-zonal-backbone-2.1.0",
-  "documentNamespace": "https://norxs.com/spdx/tsn-zonal-backbone-2.1.0",
+  "name": "tsn-zonal-backbone-2.2.1",
+  "documentNamespace": "https://norxs.com/spdx/tsn-zonal-backbone-2.2.1",
   "creationInfo": {
-    "created": "2026-12-22T14:11:16Z",
+    "created": "2026-12-23T23:21:37Z",
     "creators": [
       "Organization: norxs Technology LLC",
       "Tool: tools/generate_sbom.py"
@@ -26,12 +26,12 @@
     {
       "name": "tsn-zonal-backbone",
       "SPDXID": "SPDXRef-Package-tsn-zonal-backbone",
-      "versionInfo": "2.1.0",
+      "versionInfo": "2.2.1",
       "supplier": "Organization: norxs Technology LLC",
       "downloadLocation": "https://github.com/norxs-tech/tsn-zonal-backbone",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "dcc368aa7a88af3d590a0508c670d65d0ab637ce"
+        "packageVerificationCodeValue": "8a85bfde004b3597825013c9548a602c9bcd80cc"
       },
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",
       "licenseDeclared": "LicenseRef-norxs-RI-1.0",
@@ -76,11 +76,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a8b71672e2292cfcbb4028ae53a15a2dd97dd9bf"
+          "checksumValue": "c3a6b523f33a3fc317d5a29043b3745c8e14e1b4"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "657b8a6967a6025f205e3c89ee282a2ff7abe75d026936f8953c0d30ca3dffba"
+          "checksumValue": "9350be44276ee9fa094a3a4bd7891e8afbbd45ecc129fd0ccd7f785f40069664"
         }
       ],
       "licenseConcluded": "LicenseRef-norxs-RI-1.0",

@@ -9,7 +9,7 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 | | |
 |---|---|
-| **Version** | 2.1.0 · [Releases](https://github.com/norxs-tech/tsn-zonal-backbone/releases) · [Changes](CHANGELOG.md) |
+| **Version** | 2.2.1 · [Releases](https://github.com/norxs-tech/tsn-zonal-backbone/releases) · [Changes](CHANGELOG.md) |
 | **Language** | C++14, AUTOSAR C++14 guidelines |
 | **Target** | NXP i.MX 8X, Cortex-A35 |
 | **Standards** | IEEE 802.1Q, 802.1AS, 802.1CB, 802.1AE |
@@ -224,7 +224,7 @@ of its origin. To check a download:
 
 ```bash
 sha256sum --check SHA256SUMS
-gh attestation verify tsn-zonal-backbone-2.1.0.tar.gz --repo norxs-tech/tsn-zonal-backbone
+gh attestation verify tsn-zonal-backbone-2.2.1.tar.gz --repo norxs-tech/tsn-zonal-backbone
 ```
 
 ## Support and security

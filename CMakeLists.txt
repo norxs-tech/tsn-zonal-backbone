@@ -2,7 +2,7 @@
 # (c) 2026 norxs Technology LLC. All rights reserved.
 cmake_minimum_required(VERSION 3.20)
 project(norxs-tsn-zonal-backbone
-        VERSION 2.1.0
+        VERSION 2.2.1
         DESCRIPTION "Configuration and supervision of a TSN switch in a zonal vehicle network"
         LANGUAGES CXX)
 

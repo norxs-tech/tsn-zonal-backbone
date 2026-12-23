@@ -3,7 +3,7 @@
 **Tools:** GCC 14, `-fcondition-coverage`, `tools/check_mcdc.py`
 **Scope:** `src/` and `include/`, unit tests on the host
 
-| Decisions | Version 2.1.0 | Now |
+| Decisions | Version 2.1.0 | Version 2.2.1 |
 |---|---:|---:|
 | With several conditions: conditions with MC/DC | 172 of 182 | **182 of 182** |
 | With one condition: true and false | 202 of 208 | **207 of 208** |

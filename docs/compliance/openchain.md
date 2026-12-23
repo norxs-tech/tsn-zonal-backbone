@@ -1,8 +1,8 @@
 # OpenChain: ISO/IEC 5230 and ISO/IEC 18974
 
 **Project:** norxs tsn-zonal-backbone
-**Revision:** 2.1.0
-**Date:** 2026-12-22
+**Revision:** 2.2.1
+**Date:** 2026-12-24
 **(c) 2026 norxs Technology LLC. All rights reserved.**
 
 ## 1. Purpose
