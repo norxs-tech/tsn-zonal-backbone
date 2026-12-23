@@ -582,6 +582,23 @@ TEST_F(GateControl, KeepsABaseTimeAheadAndRefusesADistantOne)
     EXPECT_ERR(gates.Activate(0U, kMs, 0U), kInvalidArgument);
 }
 
+TEST_F(GateControl, TimesFurtherApartThanTheLimitAreRefused)
+{
+    // 317 years, the largest distance with which the start is calculated
+    constexpr u64 kLimitNs = 10000000000ULL * kNsPerSecond;
+    port.schedule.baseTime = PtpTimestamp { 0ULL, 0U };
+    ASSERT_OK(gates.Prepare(port));
+    hal.clockNs = kLimitNs - kMs;
+    ASSERT_OK(gates.Activate(0U, kMs, 0U));
+    EXPECT_EQ(ToNs(hal.ports[0U].next.baseTime), kLimitNs);
+
+    ASSERT_OK(gates.Prepare(port));
+    hal.clockNs = kLimitNs + kNsPerSecond;
+    hal.calls   = 0;
+    EXPECT_ERR(gates.Activate(0U, kMs, 0U), kInvalidArgument);
+    EXPECT_EQ(hal.calls, 0);
+}
+
 TEST_F(GateControl, FollowsTheChangeAndComparesTheResult)
 {
     EXPECT_ERR(gates.Activate(0U, kMs, 0U), kNotInitialised);
@@ -599,6 +616,27 @@ TEST_F(GateControl, FollowsTheChangeAndComparesTheResult)
     // The switch may report a later start of a cycle as base time.
     hal.ports[0U].running.baseTime = PtpTimestamp { 7ULL, 3000000U };
     EXPECT_OK(gates.Verify(0U));
+}
+
+TEST_F(GateControl, ComparesThePhaseInBothDirections)
+{
+    hal.clockNs = 5U * kNsPerSecond;
+    ASSERT_OK(gates.Prepare(port));
+    ASSERT_OK(gates.Activate(0U, kMs, 0U));
+    hal.Advance(kMs);
+    ASSERT_OK(gates.Poll(0U, kMs));
+    const auto verify = [this](u64 seconds, u32 nanoseconds)
+    {
+        hal.ports[0U].running.baseTime = PtpTimestamp { seconds, nanoseconds };
+        return gates.Verify(0U).Error();
+    };
+    EXPECT_EQ(verify(4U, 0U), ErrorCode::kOk);
+    EXPECT_EQ(verify(4U, 1U), ErrorCode::kScheduleMismatch);
+    EXPECT_EQ(verify(6U, 0U), ErrorCode::kOk);
+    EXPECT_EQ(verify(6U, 1U), ErrorCode::kScheduleMismatch);
+    // Too far away for the comparison
+    EXPECT_EQ(verify(10000000005U, 0U), ErrorCode::kOk);
+    EXPECT_EQ(verify(10000000006U, 0U), ErrorCode::kScheduleMismatch);
 }
 
 TEST_F(GateControl, NoticesEveryDifferenceInTheSwitch)
@@ -648,7 +686,11 @@ TEST_F(GateControl, ReportsErrorsOfTheSwitch)
     EXPECT_ERR(gates.Activate(0U, kMs, 0U), kHalFailed);
     EXPECT_EQ(hal.calls, 0);
     hal.failReadClock = false;
-    hal.failApply     = true;
+    hal.wrongClock    = true;
+    EXPECT_ERR(gates.Activate(0U, kMs, 0U), kHalFailed);
+    EXPECT_EQ(hal.calls, 0);
+    hal.wrongClock = false;
+    hal.failApply  = true;
     EXPECT_ERR(gates.Activate(0U, kMs, 0U), kHalFailed);
     hal.failApply = false;
     ASSERT_OK(gates.Activate(0U, kMs, 0U));
@@ -701,9 +743,13 @@ TEST_F(GateControl, TheSafeSchedulePassesOnlyTheSafetyClass)
     hal.Advance(kMs);
     EXPECT_OK(gates.Poll(0U, kMs));
 
-    // Without a clock it starts at once.
+    // Without a clock, or with an impossible time, it starts at once.
     hal.failReadClock = true;
     ASSERT_OK(gates.ActivateSafeSchedule(0U, kMs, 0U));
+    EXPECT_EQ(ToNs(hal.ports[0U].next.baseTime), 0U);
+    hal.failReadClock = false;
+    hal.wrongClock    = true;
+    ASSERT_OK(gates.ActivateSafeSchedule(0U, 2U * kMs, 0U));
     EXPECT_EQ(ToNs(hal.ports[0U].next.baseTime), 0U);
     EXPECT_ERR(gates.ActivateSafeSchedule(kMaxSwitchPorts, kMs, 0U), kInvalidArgument);
 }

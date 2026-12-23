@@ -3,6 +3,16 @@
 All notable changes are listed here. The versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Tests for the 10 conditions that did not have MC/DC: a switch whose counters restart one by one,
+  times more than 317 years apart, a clock with an impossible value, `Init()` in every state, and a
+  port that waits for its schedule while another one fails.
+- `tools/check_mcdc.py` and the CI job `mcdc`: MC/DC with GCC 14, open decisions in
+  `docs/coverage_record.md`.
+
 ## [2.1.0] - 2026-12-22
 
 ### Added

@@ -49,7 +49,8 @@ library stays free of register addresses.
 ## Tests
 
 - Every change of the behaviour comes with a test that fails without the change.
-- Coverage: at least 95 % of the lines and 90 % of the branches. CI checks both.
+- Coverage: at least 95 % of the lines and 90 % of the branches, and MC/DC for every condition that
+  is not listed in `docs/coverage_record.md` (`python3 tools/check_mcdc.py`). CI checks all of them.
 - A change of the delay analysis keeps the comparison with the simulation, and adds an exact
   value for a schedule that has been calculated by hand.
 - A new fault extends the table in `docs/safety_concept.md`.

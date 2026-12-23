@@ -137,6 +137,7 @@ public:
     int  inits { 0 };
     bool stuck { false }; ///< Schedules are accepted, but never start
     bool emptyRead { false }; ///< A read succeeds without a value
+    bool wrongClock { false }; ///< The clock reports 1,000,000,000 ns within a second
     u8   portCount { 8U };
 
     /// Calls that fail.
@@ -170,6 +171,7 @@ public:
     Status ReadClock(PtpTimestamp& time) const noexcept override
     {
         time = ToTimestamp(clockNs);
+        time.nanoseconds = wrongClock ? static_cast<u32>(kNsPerSecond) : time.nanoseconds;
         return Result(failReadClock);
     }
     Status SetClockRate(i32 ppb) noexcept override

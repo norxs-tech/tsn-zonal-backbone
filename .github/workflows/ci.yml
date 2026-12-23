@@ -88,6 +88,21 @@ jobs:
           path: build-cov/coverage*
           retention-days: 30
 
+  mcdc:
+    name: MC/DC (GCC 14)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++-14 libgtest-dev
+
+      - name: Every condition decides an outcome alone, or is listed with its reason
+        run: python3 tools/check_mcdc.py
+
   example:
     name: Example
     runs-on: ubuntu-24.04

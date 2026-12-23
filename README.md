@@ -41,8 +41,9 @@ listed under [Status and limitations](#status-and-limitations).
 
 | Check | Result |
 |-------|--------|
-| Unit tests (GoogleTest, ASan and UBSan, GCC and Clang) | **100 of 100 passed** |
-| Coverage | **99.9 % lines / 100 % functions / 98.1 % branches** (gcovr) |
+| Unit tests (GoogleTest, ASan and UBSan, GCC and Clang) | **106 of 106 passed** |
+| Coverage | **100 % lines / 100 % functions / 99.9 % branches** (gcovr) |
+| MC/DC | **182 of 182** conditions in decisions with several conditions; of the decisions with one condition, 207 of 208 have been true and false. The [coverage record](docs/coverage_record.md) gives the reason for the other one |
 | Mutation check: deliberate errors in the four modules | 145 of 145 found by the tests |
 | Delay bounds against a simulated port | 6,323 comparisons, no frame later than its bound |
 | Clock in a closed loop with a simulated oscillator | the deviation never exceeds the stated uncertainty |
@@ -143,7 +144,7 @@ all other traffic with a few forged frames.
   the storage of keys belong to the platform.
 - **Sporadic streams.** Without a minimum number of frames, a loss is noticed only with the
   next frame.
-- Coverage is measured as line, function and branch coverage. MC/DC has not been measured.
+- Coverage and MC/DC are measured on the host with tools that are not qualified.
   There is no safety case and no certification for this code.
 
 ## Build and test
@@ -210,6 +211,7 @@ if (backbone.OnFrame(handle, sequenceNumber, path, MonotonicNs(), pass).IsOk() &
 |---|---|
 | [Architecture](docs/architecture.md) | Methods, derivation of the bounds, states, timing, memory, integration |
 | [Safety concept](docs/safety_concept.md) | Faults, their detection and the reactions |
+| [Coverage record](docs/coverage_record.md) | MC/DC, open decision and its reason |
 | [ISO/IEC 5230, ISO/IEC 18974](docs/compliance/openchain.md) | License compliance and security assurance |
 | [NIST CSF 2.0](docs/compliance/nist-csf-mapping.md) | Mapping to the framework |
 | [Changelog](CHANGELOG.md) | Changes of every version |

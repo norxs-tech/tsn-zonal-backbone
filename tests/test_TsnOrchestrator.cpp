@@ -185,6 +185,9 @@ TEST_F(Backbone, SetsUpMacsecOnlyBeforeTheStart)
     hal.failMacsec = false;
     ASSERT_OK(backbone.AddMacsecChannel(channel));
     EXPECT_ERR(backbone.AddMacsecChannel(channel), kInvalidArgument);
+    channel.channel = 6U;
+    ASSERT_OK(backbone.AddMacsecChannel(channel));
+    EXPECT_ERR(backbone.AddMacsecChannel(channel), kInvalidArgument);
     ASSERT_OK(backbone.Start(now));
     channel.channel = 5U;
     EXPECT_ERR(backbone.AddMacsecChannel(channel), kNotPermitted);
@@ -193,10 +196,49 @@ TEST_F(Backbone, SetsUpMacsecOnlyBeforeTheStart)
     next[0U] = 2U;
     EXPECT_OK(backbone.RotateMacsecKey(4U, next));
     EXPECT_EQ(hal.keys[4U][0U], 2U);
+    EXPECT_EQ(hal.keys[6U][0U], 1U);
     EXPECT_ERR(backbone.RotateMacsecKey(5U, next), kInvalidArgument);
 }
 
 // ─── Start-up ────────────────────────────────────────────────────────────────
+
+TEST_F(Backbone, NoInitDuringTheStartAndTheOperation)
+{
+    const auto refused = [this](OrchestratorState state)
+    {
+        const int calls = hal.calls;
+        EXPECT_EQ(backbone.State(), state);
+        EXPECT_ERR(backbone.Init(config, now), kNotPermitted);
+        EXPECT_EQ(backbone.State(), state);
+        EXPECT_EQ(hal.calls, calls);
+    };
+    hal.clockNs = kEpoch;
+    ASSERT_OK(backbone.Init(config, now));
+    ASSERT_OK(backbone.Start(now));
+    refused(OrchestratorState::kSynchronising);
+    EXPECT_EQ(Run(1U), ErrorCode::kOk);
+    refused(OrchestratorState::kArming);
+    EXPECT_EQ(Run(4U), ErrorCode::kOk);
+    refused(OrchestratorState::kRunning);
+    EXPECT_EQ(Run(100U, 1U), ErrorCode::kOk);
+    refused(OrchestratorState::kDegraded);
+    ASSERT_OK(backbone.Stop(now));
+    EXPECT_OK(backbone.Init(config, now));
+}
+
+TEST_F(Backbone, WaitsForThePortThatStartsLast)
+{
+    config.ports[1U].schedule.baseTime = ToTimestamp(kEpoch + (20U * kMs));
+    hal.clockNs                        = kEpoch;
+    ASSERT_OK(backbone.Init(config, now));
+    ASSERT_OK(backbone.Start(now));
+    EXPECT_EQ(Run(10U), ErrorCode::kOk);
+    EXPECT_EQ(backbone.State(), OrchestratorState::kArming);
+    EXPECT_TRUE(backbone.Gates().IsActive(1U));
+    EXPECT_TRUE(backbone.Gates().IsPending(3U));
+    EXPECT_EQ(Run(11U), ErrorCode::kOk);
+    EXPECT_EQ(backbone.State(), OrchestratorState::kRunning);
+}
 
 TEST_F(Backbone, StartsInTheRightOrder)
 {
@@ -568,6 +610,26 @@ TEST_F(Backbone, ChangesAScheduleDuringOperation)
     EXPECT_ERR(backbone.UpdateSchedule(next, now), kSafetyWindowAbsent);
     EXPECT_EQ(Run(100U), ErrorCode::kOk);
     EXPECT_EQ(backbone.State(), OrchestratorState::kRunning);
+}
+
+TEST_F(Backbone, AWaitingPortDoesNotDelayTheCheckOfTheOthers)
+{
+    config.activationLeadNs = 200U * kMs;
+    hal.clockNs             = kEpoch;
+    ASSERT_OK(backbone.Init(config, now));
+    ASSERT_OK(backbone.Start(now));
+    ASSERT_EQ(Run(210U), ErrorCode::kOk);
+    ASSERT_EQ(backbone.State(), OrchestratorState::kRunning);
+    ASSERT_OK(backbone.UpdateSchedule(SamplePort(1U), now));
+    hal.ports[3U].running.gcl[2U].gates = 0x8FU;
+    u64 needed                          = 0U;
+    while ((Run(1U) == ErrorCode::kOk) && (needed < 1000U))
+    {
+        ++needed;
+    }
+    // Two ports in turn, then three failed checks in a row: at most (2 + 3) * 10 ms.
+    EXPECT_LE(needed, 50U);
+    EXPECT_EQ(backbone.Reason(), ErrorCode::kScheduleMismatch);
 }
 
 TEST_F(Backbone, ALostChangeOfAScheduleLeadsToTheSafeState)

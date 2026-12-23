@@ -365,8 +365,16 @@ TEST_F(Frer, UsesTheCountersOfTheSwitch)
     hal.frer[10U] = FrerCounters { 3U, 6U, 0U, 0U, 0U };
     EXPECT_OK(frer.Tick(200U * kMs));
 
+    // The same if only the discarded frames count from 0 again.
+    hal.frer[10U] = FrerCounters { 53U, 5U, 0U, 0U, 0U };
+    EXPECT_OK(frer.Tick(250U * kMs));
+    hal.frer[10U] = FrerCounters { 103U, 105U, 0U, 0U, 0U };
+    EXPECT_OK(frer.Tick(300U * kMs));
+    hal.frer[10U] = FrerCounters { 153U, 202U, 0U, 0U, 0U };
+    EXPECT_ERR(frer.Tick(350U * kMs), kRedundancyLost);
+
     hal.failFrerCounters = true;
-    EXPECT_ERR(frer.Tick(250U * kMs), kHalFailed);
+    EXPECT_ERR(frer.Tick(400U * kMs), kHalFailed);
     EXPECT_ERR(frer.GetCounters(10U, read), kHalFailed);
 }
 

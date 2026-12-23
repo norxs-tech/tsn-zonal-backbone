@@ -19,6 +19,20 @@
 
 using namespace test;
 
+/// The counter of the rejected measurements. No test can count to 2^32. The arguments of an
+/// explicit instantiation are exempt from access control, so the test sets the private member.
+struct Rejected
+{
+    using Type = u32 PtpClockManager::*;
+    friend Type MemberOf(Rejected) noexcept;
+};
+template <typename Tag, typename Tag::Type member>
+struct ExposeMember
+{
+    friend typename Tag::Type MemberOf(Tag) noexcept { return member; }
+};
+template struct ExposeMember<Rejected, &PtpClockManager::rejected_>;
+
 namespace {
 
 constexpr u64 kSyncNs    = 125U * kMs;
@@ -176,6 +190,16 @@ TEST_F(Ptp, MeasuresThePathDelay)
     EXPECT_OK(clock.OnPdelay(Pdelay(2000U)));
     EXPECT_ERR(clock.OnPdelay(Pdelay(2001U)), kSampleRejected);
     EXPECT_EQ(clock.RejectedSamples(), 1U);
+}
+
+TEST_F(Ptp, TheCounterOfRejectedMeasurementsDoesNotWrap)
+{
+    ASSERT_OK(clock.Init(config));
+    clock.*MemberOf(Rejected {}) = 0xFFFFFFFEU;
+    EXPECT_ERR(clock.OnPdelay(Pdelay(2001U)), kSampleRejected);
+    EXPECT_EQ(clock.RejectedSamples(), 0xFFFFFFFFU);
+    EXPECT_ERR(clock.OnPdelay(Pdelay(2001U)), kSampleRejected);
+    EXPECT_EQ(clock.RejectedSamples(), 0xFFFFFFFFU);
 }
 
 TEST_F(Ptp, RejectsImplausiblePathDelays)
@@ -582,6 +606,11 @@ TEST_F(Ptp, HandlesEveryValueOfAMessage)
 TEST_F(Ptp, ReportsErrorsOfTheClock)
 {
     Start();
+    // The time is not set while the rate is wrong.
+    hal.failRate = true;
+    EXPECT_EQ(Sync(), ErrorCode::kHalFailed);
+    EXPECT_EQ(hal.steps, 0);
+    hal.failRate = false;
     hal.failStep = true;
     EXPECT_EQ(Sync(), ErrorCode::kHalFailed);
     hal.failStep = false;
