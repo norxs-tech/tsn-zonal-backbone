@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="424" viewBox="0 0 976 424" role="img" aria-labelledby="t d">
+<title id="t">Clock without its time source</title>
+<desc id="d">Two rising lines. The deviation stays below the stated uncertainty, which stays below the budget.</desc>
+<style>
+.bg{fill:#fff;stroke:#dde2e9}
+text{font-family:'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#4a5568;font-size:13px}
+.title{font-size:16px;font-weight:600;fill:#10151f}
+.name{font-weight:600;fill:#10151f}
+</style>
+<rect class="bg" x="0.5" y="0.5" width="975" height="423" rx="6"/>
+<text x="28.0" y="36.0" text-anchor="start" class="title">Clock without its time source</text>
+<polyline points="84.0,356.0 930.0,356.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="74.0" y="360.5" text-anchor="end">0</text>
+<polyline points="84.0,295.0 930.0,295.0" fill="none" stroke="#dde2e9" stroke-width="1" stroke-linejoin="round"/>
+<text x="74.0" y="299.5" text-anchor="end">3,000</text>
+<polyline points="84.0,234.0 930.0,234.0" fill="none" stroke="#dde2e9" stroke-width="1" stroke-linejoin="round"/>
+<text x="74.0" y="238.5" text-anchor="end">6,000</text>
+<polyline points="84.0,173.0 930.0,173.0" fill="none" stroke="#dde2e9" stroke-width="1" stroke-linejoin="round"/>
+<text x="74.0" y="177.5" text-anchor="end">9,000</text>
+<polyline points="84.0,112.0 930.0,112.0" fill="none" stroke="#dde2e9" stroke-width="1" stroke-linejoin="round"/>
+<text x="74.0" y="116.5" text-anchor="end">12,000</text>
+<polyline points="84.0,356.0 84.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="84.0" y="377.0" text-anchor="middle">0</text>
+<polyline points="178.0,356.0 178.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="178.0" y="377.0" text-anchor="middle">250</text>
+<polyline points="272.0,356.0 272.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="272.0" y="377.0" text-anchor="middle">500</text>
+<polyline points="366.0,356.0 366.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="366.0" y="377.0" text-anchor="middle">750</text>
+<polyline points="460.0,356.0 460.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="460.0" y="377.0" text-anchor="middle">1,000</text>
+<polyline points="554.0,356.0 554.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="554.0" y="377.0" text-anchor="middle">1,250</text>
+<polyline points="648.0,356.0 648.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="648.0" y="377.0" text-anchor="middle">1,500</text>
+<polyline points="742.0,356.0 742.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="742.0" y="377.0" text-anchor="middle">1,750</text>
+<polyline points="836.0,356.0 836.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="836.0" y="377.0" text-anchor="middle">2,000</text>
+<polyline points="930.0,356.0 930.0,361.0" fill="none" stroke="#4a5568" stroke-width="1" stroke-linejoin="round"/>
+<text x="930.0" y="377.0" text-anchor="middle">2,250</text>
+<text x="930.0" y="400.0" text-anchor="end">time since the last measurement, in ms</text>
+<text x="28.0" y="96.0" text-anchor="start">ns</text>
+<polyline points="84.0,152.7 930.0,152.7" fill="none" stroke="#c8261c" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="94.0" y="144.7" text-anchor="start" class="name">budget of the configuration, 10,000 ns</text>
+<polyline points="131.0,339.9 178.0,328.8 225.0,317.8 272.0,306.7 319.0,295.7 366.0,284.6 413.0,273.5 460.0,262.5 507.0,251.4 554.0,240.4 601.0,229.3 648.0,218.2 695.0,207.2 742.0,196.1 789.0,185.1 836.0,174.0 883.0,163.0" fill="none" stroke="#0869c9" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="648.0" y="246.2" text-anchor="start" class="name">stated uncertainty</text>
+<polyline points="131.0,352.2 178.0,351.1 225.0,349.7 272.0,347.3 319.0,344.9 366.0,342.4 413.0,340.0 460.0,337.5 507.0,335.1 554.0,332.6 601.0,330.2 648.0,327.8 695.0,325.3 742.0,322.9 789.0,320.4 836.0,318.0 883.0,315.5" fill="none" stroke="#7f9db5" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="648.0" y="313.8" text-anchor="middle" class="name">largest deviation of 200 runs</text>
+<text x="28.0" y="57.0" text-anchor="start">Closed loop with a simulated oscillator whose rate changes by up to 1,600 ppb before the source is lost.</text>
+</svg>
